@@ -1,0 +1,263 @@
+.form {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.fields {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 8px 20px 20px;
+}
+
+.footer {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.addedBy {
+  margin-bottom: -8px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--ink-3);
+  margin-left: 4px;
+}
+
+.overtimeTag {
+  margin-left: 8px;
+  font-weight: 600;
+  color: var(--rose);
+}
+
+.overtimeLink {
+  align-self: flex-start;
+  min-height: 36px;
+  margin-top: -4px;
+  padding: 0 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+.overtimeLink:active {
+  color: var(--ink);
+}
+
+.waiting {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--line-strong);
+  font-size: 14px;
+  color: var(--ink-3);
+}
+
+.options {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 14px;
+  text-align: left;
+}
+
+.option + .option {
+  border-top: 1px solid var(--line);
+}
+
+.option:active:not(:disabled) {
+  background: var(--line);
+}
+
+.radio {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.option[aria-checked="true"] .radio {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 5px var(--green);
+}
+
+.optionText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+}
+
+.optionLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.optionValue {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.optionMuted {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.chevron {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.none {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--pink-soft);
+  color: var(--rose);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.money {
+  position: relative;
+  display: block;
+}
+
+.rupee {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+
+.moneyInput {
+  padding-left: 32px;
+}
+
+.locked {
+  padding: 6px 0 2px;
+  font-size: 14px;
+  color: var(--ink-2);
+  text-align: center;
+}
+
+/* Booking into a time someone already has: rose, the colour that means booked. */
+.sharedNote {
+  margin-top: -4px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--pink-soft);
+  color: var(--rose);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* A day marked as the weekly off: grey, because off is neither free nor booked. */
+.offNote {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--line);
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* A second client in the same time, added before saving. */
+.anotherLink {
+  align-self: flex-start;
+  min-height: 36px;
+  padding: 0 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+.anotherLink:active {
+  color: var(--ink);
+}
+
+.another {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 16px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.anotherHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.anotherTitle {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.anotherRemove {
+  min-height: 32px;
+  padding: 0 2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+.anotherRemove:active {
+  color: var(--ink);
+}
+
+/* Says why an old booking is open. Quiet: it explains, it does not announce. */
+.adminNote {
+  font-size: 13px;
+  color: var(--ink-2);
+}

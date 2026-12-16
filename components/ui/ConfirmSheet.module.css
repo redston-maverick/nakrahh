@@ -1,0 +1,25 @@
+.body {
+  padding: 0 20px 24px;
+}
+
+.detail {
+  font-size: 15px;
+  color: var(--ink-2);
+  margin-bottom: 20px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.keep {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.confirm {
+  min-height: 52px;
+}

@@ -1,0 +1,87 @@
+.body {
+  padding: 4px 20px 24px;
+}
+
+.dates {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.dateButton {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 62px;
+  padding: 0 14px;
+  text-align: left;
+}
+
+.dateButton + .dateButton {
+  border-top: 1px solid var(--line);
+}
+
+.dateButton:active {
+  background: var(--line);
+}
+
+.dateText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.dateLabel {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.dateValue {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chevron {
+  flex: none;
+  color: var(--ink-3);
+}
+
+.hint {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.message {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--free);
+}
+
+.download {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.badge {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--free-soft);
+  color: var(--green);
+}

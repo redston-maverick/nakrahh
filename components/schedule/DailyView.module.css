@@ -1,0 +1,211 @@
+.root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.periods {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 6px 0 22px;
+}
+
+.chip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13px;
+}
+
+.chipName {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.chipHours {
+  color: var(--ink-3);
+}
+
+.chipStatus {
+  flex-basis: 100%;
+  margin-top: 4px;
+  color: var(--free);
+  font-weight: 600;
+}
+
+.chipFull {
+  background: var(--pink-soft);
+  border-color: var(--pink);
+}
+
+.chipFull .chipStatus {
+  color: var(--rose);
+}
+
+.chipWide {
+  justify-content: center;
+  margin: 6px 0 22px;
+  color: var(--rose);
+  font-weight: 600;
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.timeline > li {
+  border-bottom: 1px solid var(--line);
+}
+
+.booked {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  padding: 16px 4px 16px 0;
+  text-align: left;
+  border-radius: 10px;
+  transition: background-color 120ms ease;
+}
+
+.booked:active {
+  background: var(--line);
+}
+
+.time {
+  flex: none;
+  width: 76px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.timeEnd {
+  font-weight: 400;
+  color: var(--ink-3);
+}
+
+.details {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 14px;
+  border-left: 3px solid var(--rose);
+}
+
+.client {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+
+.who {
+  color: var(--ink-3);
+}
+
+.amount {
+  color: var(--ink);
+}
+
+.overtime {
+  color: var(--rose);
+  font-weight: 600;
+}
+
+.free {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.free .time {
+  color: var(--ink-3);
+  font-weight: 500;
+}
+
+.freeLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--free);
+  padding-left: 14px;
+  border-left: 3px dotted var(--line-strong);
+}
+
+.freeShort .freeLabel {
+  color: var(--ink-3);
+  font-weight: 400;
+}
+
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 32px 0;
+  text-align: center;
+}
+
+.emptyTitle {
+  font-size: 22px;
+}
+
+/* Names the other client in the same time. Rose, because the time is busy. */
+.sharedWith {
+  color: var(--rose);
+  font-weight: 600;
+}
+
+/* A weekly off day: neutral, because closed is neither free nor booked. */
+.chipClosed {
+  background: var(--line);
+  border-color: var(--line-strong);
+  color: var(--ink-2);
+}
+
+.weeklyOff {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 20px 0 8px;
+}
+
+.weeklyOffLink {
+  min-height: 36px;
+  padding: 0 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+.weeklyOffLink:active {
+  color: var(--ink);
+}

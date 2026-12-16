@@ -1,0 +1,181 @@
+.tray {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  /* Bleed to the screen edges so the row visibly runs off, which is what tells
+     someone there is more to scroll to. */
+  margin: 0 -16px;
+  padding: 2px 16px 4px;
+  scroll-padding: 16px;
+}
+
+.row::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  flex: none;
+  width: 66px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  border-radius: var(--radius-sm);
+  padding: 3px 0 2px;
+}
+
+.card canvas {
+  border-radius: 10px;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color 140ms ease;
+}
+
+.card[aria-selected="true"] canvas {
+  outline-color: var(--green);
+}
+
+.cardName {
+  font-size: 11px;
+  line-height: 1.15;
+  font-weight: 600;
+  color: var(--ink-3);
+  text-align: center;
+  /* Two lines, so "Classic French" does not run into its neighbour. */
+  height: 26px;
+  overflow: hidden;
+}
+
+.card[aria-selected="true"] .cardName {
+  color: var(--ink);
+}
+
+.dot {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.dotFill {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(31, 27, 24, 0.12);
+  box-shadow: inset 0 -3px 6px rgba(31, 27, 24, 0.12);
+  transition: transform 140ms ease;
+}
+
+.dot[aria-selected="true"] .dotFill {
+  transform: scale(0.82);
+  box-shadow:
+    inset 0 -3px 6px rgba(31, 27, 24, 0.12),
+    0 0 0 3px var(--surface),
+    0 0 0 5.5px var(--green);
+}
+
+.divided {
+  padding-left: 13px;
+  margin-left: 1px;
+  border-left: 1px solid var(--line);
+}
+
+@media (max-height: 700px) {
+  .card {
+    width: 62px;
+  }
+
+  .cardName {
+    font-size: 10px;
+  }
+}
+
+/* Shape and length: named choices, so words rather than pictures. The rows run
+   off the edge of the screen on purpose, which is what says "there is more". */
+.pills {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -16px;
+  padding: 1px 16px 2px;
+}
+
+.pills::-webkit-scrollbar {
+  display: none;
+}
+
+.pill {
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.pill[aria-checked="true"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+@media (max-height: 700px) {
+  .pill {
+    min-height: 36px;
+    font-size: 13px;
+  }
+}
+
+/* The family chips above a long list: quieter and smaller than the choices
+   themselves, because they are a way in, not the decision. */
+.groups {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -16px;
+  padding: 0 16px 1px;
+}
+
+.groups::-webkit-scrollbar {
+  display: none;
+}
+
+.group {
+  flex: 0 0 auto;
+  min-height: 30px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+.group[aria-checked="true"] {
+  background: var(--accent-soft);
+  color: var(--green-deep);
+}
+
+@media (max-height: 700px) {
+  .group {
+    min-height: 28px;
+    font-size: 12px;
+  }
+}

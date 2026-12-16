@@ -1,0 +1,32 @@
+.group {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--line);
+  width: 100%;
+}
+
+.segment {
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.segment[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(31, 27, 24, 0.1);
+}
+
+.sm .segment {
+  min-height: 40px;
+  padding: 0 10px;
+  font-size: 13px;
+}

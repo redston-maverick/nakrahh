@@ -1,0 +1,150 @@
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.list > li {
+  border-bottom: 1px solid var(--line);
+}
+
+.selectedItem {
+  padding-bottom: 12px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 72px;
+  padding: 12px 4px 12px 0;
+  text-align: left;
+  border-radius: 10px;
+  transition: background-color 120ms ease;
+}
+
+.row:active:not(:disabled) {
+  background: var(--line);
+}
+
+.beyond {
+  opacity: 0.45;
+}
+
+.beyond .count {
+  font-weight: 500;
+  color: var(--ink-3);
+}
+
+.date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 0;
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1.5px transparent;
+}
+
+.row[aria-pressed="true"] .date {
+  background: var(--green);
+  background: var(--royal);
+  box-shadow: inset 0 0 0 1px rgba(233, 196, 106, 0.3);
+}
+
+.row[aria-pressed="true"] .weekday,
+.row[aria-pressed="true"] .dayNumber {
+  color: #fff;
+}
+
+.weekday {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.dayNumber {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.dateToday {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.strip {
+  position: relative;
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--free-soft);
+  overflow: hidden;
+}
+
+.stripPast {
+  background: var(--line);
+}
+
+.stripPast .segment {
+  background: var(--ink-3);
+}
+
+.tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--bg);
+  z-index: 1;
+}
+
+.segment {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--rose);
+  box-shadow: 0 0 0 1px var(--surface);
+}
+
+.status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  min-width: 92px;
+  text-align: right;
+}
+
+.count {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.detail {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.detailOnly {
+  font-size: 14px;
+}
+
+.detailFree {
+  color: var(--free);
+}
+
+.detailFull {
+  color: var(--rose);
+}
+
+.detailClosed {
+  color: var(--ink-3);
+}

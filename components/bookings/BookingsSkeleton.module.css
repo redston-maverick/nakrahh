@@ -1,0 +1,49 @@
+/* Matches the screen's green header band; the bones are lightened to show on it. */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: calc(14px + env(safe-area-inset-top, 0px)) var(--band-bleed) 18px;
+  --line: rgba(255, 255, 255, 0.14);
+  margin: 0 calc(-1 * var(--band-bleed)) 10px;
+  border-radius: 0 0 var(--band-radius) var(--band-radius);
+  background: var(--green);
+  background: var(--royal);
+  box-shadow: var(--band-edge);
+  color: #faf8f5;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 40px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.titleActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.section {
+  margin-top: 14px;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.groupDate {
+  margin-top: 12px;
+}

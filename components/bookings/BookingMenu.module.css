@@ -1,0 +1,168 @@
+.menu {
+  padding: 0 20px 24px;
+}
+
+.menuLine {
+  font-size: 14px;
+  color: var(--ink-2);
+  margin-bottom: 14px;
+}
+
+.actions {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 60px;
+  padding: 0 14px;
+  text-align: left;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.action + .action {
+  border-top: 1px solid var(--line);
+}
+
+.action:active {
+  background: var(--line);
+}
+
+/* A tinted square behind each icon, so the three actions read apart at a glance. */
+.badge {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+
+.badgeNeutral {
+  background: var(--line);
+  color: var(--ink-2);
+}
+
+.badgeGreen {
+  background: var(--free-soft);
+  color: var(--green);
+}
+
+.badgeDanger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.danger {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* ---- Details ------------------------------------------------------------ */
+
+.details {
+  padding: 4px 20px 28px;
+}
+
+/* The booking as a small ticket: green while it stands, pink once called off. */
+.ticket {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--free-soft);
+  color: var(--green-deep);
+}
+
+.ticketOff {
+  background: var(--pink-soft);
+  color: var(--rose);
+}
+
+.ticketTime {
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.ticketDate {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.chip {
+  margin-top: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.65);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lines {
+  margin: 4px 0 0;
+}
+
+.line {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 12px 0;
+}
+
+.line + .line {
+  border-top: 1px solid var(--line);
+}
+
+.label {
+  flex: none;
+  width: 88px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.value {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* The pictures of the work, under everything written down. */
+.photos {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}

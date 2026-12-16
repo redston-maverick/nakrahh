@@ -1,0 +1,49 @@
+.link {
+  align-self: center;
+  /* Sits just under "Add to home screen" rather than a card gap away from it. */
+  margin-top: -22px;
+  min-height: 36px;
+  padding: 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.link:active {
+  color: var(--ink-2);
+}
+
+.body {
+  padding: 4px 20px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tag {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--pink-soft);
+  color: var(--green-deep);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.text {
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.note {
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.open {
+  margin-top: 4px;
+  text-decoration: none;
+}

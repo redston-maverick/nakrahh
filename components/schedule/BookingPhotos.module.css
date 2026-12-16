@@ -1,0 +1,91 @@
+.count {
+  font-weight: 400;
+  color: var(--ink-3);
+  margin-left: 4px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.tile {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: var(--line);
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* A signed link that never arrived. The tile keeps its place rather than collapsing. */
+.missing {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--line);
+}
+
+.remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(31, 27, 24, 0.62);
+  color: #fff;
+}
+
+.remove:active {
+  background: rgba(31, 27, 24, 0.82);
+}
+
+.remove:disabled {
+  opacity: 0.4;
+}
+
+.add {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: var(--radius-sm);
+  border: 1.5px dashed var(--line-strong);
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.add:active {
+  background: var(--line);
+}
+
+.add:disabled {
+  opacity: 0.6;
+}
+
+.add svg {
+  color: var(--green);
+}
+
+/* The camera is opened by the tile above, so the file control itself never shows. */
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

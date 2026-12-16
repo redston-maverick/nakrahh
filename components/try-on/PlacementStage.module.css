@@ -1,0 +1,175 @@
+.screen {
+  position: relative;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 30px;
+}
+
+.statusText {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reset {
+  flex: none;
+  min-height: 30px;
+  padding: 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.sizeRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sizeLabel {
+  flex: none;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+/* A native range, styled all the way through rather than left half-dressed. */
+.slider {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  margin: 0;
+  background: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.slider::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -10px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 3px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(31, 27, 24, 0.3);
+}
+
+.slider::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--green);
+  border: 3px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(31, 27, 24, 0.3);
+}
+
+.turns {
+  flex: none;
+  display: flex;
+  gap: 4px;
+}
+
+.turn {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-2);
+  background: var(--bg);
+}
+
+.turn:active {
+  background: var(--line);
+  color: var(--ink);
+}
+
+.shapes {
+  display: flex;
+  gap: 7px;
+}
+
+.shape {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.shape[aria-checked="true"] {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.done {
+  width: 100%;
+}
+
+@media (max-height: 700px) {
+  .done {
+    min-height: 48px;
+  }
+
+  .shape {
+    min-height: 36px;
+    font-size: 13px;
+  }
+}
+
+/* Shown when the detector looked and there was no hand to find. */
+.problem {
+  text-align: center;
+  padding: 2px 0;
+}
+
+.problemTitle {
+  font-size: 20px;
+}
+
+.problemHint {
+  font-size: 14px;
+  color: var(--ink-2);
+  margin-top: 3px;
+}
+
+.manual {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 15px;
+}

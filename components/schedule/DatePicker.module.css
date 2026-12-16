@@ -1,0 +1,101 @@
+.body {
+  padding: 0 20px 24px;
+}
+
+.monthRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.monthTitle {
+  font-size: 22px;
+}
+
+.arrow {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--ink-2);
+}
+
+.arrow:active:not(:disabled) {
+  background: var(--line);
+}
+
+.arrow:disabled {
+  color: var(--line-strong);
+}
+
+.weekdays,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.weekdays {
+  padding: 4px 0 6px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.grid {
+  row-gap: 4px;
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  max-height: 56px;
+  border-radius: 14px;
+}
+
+.cell:active:not(:disabled) {
+  background: var(--line);
+}
+
+.number {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.outside .number {
+  color: var(--ink-3);
+}
+
+.cell:disabled .number {
+  color: var(--line-strong);
+}
+
+.today .number {
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  font-weight: 700;
+}
+
+.off .number {
+  color: var(--ink-3);
+  text-decoration: line-through;
+  text-decoration-color: var(--line-strong);
+}
+
+.selected .number {
+  background: var(--green);
+  background: var(--royal);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgba(233, 196, 106, 0.3);
+}

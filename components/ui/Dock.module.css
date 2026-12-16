@@ -1,0 +1,27 @@
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--nav-h) + var(--safe-bottom));
+  z-index: 15;
+  background: linear-gradient(rgba(250, 248, 245, 0), var(--bg) 35%);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+  max-width: var(--content-w);
+  margin: 0 auto;
+  padding: 14px 16px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+@media (min-width: 700px) {
+  .inner {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}

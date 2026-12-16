@@ -1,0 +1,1311 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f261d">
+<meta name="format-detection" content="telephone=no">
+<title>Nakrahh · Diwali Offers</title>
+<meta name="description" content="Pick a Diwali offer at Nakrahh and scratch for your code.">
+<meta property="og:title" content="Nakrahh · Diwali Offers">
+<meta property="og:description" content="Pick a Diwali offer and scratch for your code.">
+<meta property="og:image" content="/icon-512.png">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0f261d;
+    --green: #143428;
+    --ivory: #faf8f5;
+    --ivory-2: rgba(250, 248, 245, 0.7);
+    --ivory-3: rgba(250, 248, 245, 0.42);
+    --gold: #e9c46a;
+    --gold-deep: #c99a45;
+    --pink: #f2c4cf;
+    --pink-soft: #fae6eb;
+    --rose: #b4556b;
+    --ink-green: #163a2c;
+    --line: rgba(233, 196, 106, 0.22);
+    --serif: "Playfair Display", ui-serif, "New York", Georgia, "Noto Serif", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --app-h: 100vh;
+    --safe-t: env(safe-area-inset-top, 0px);
+    --safe-b: env(safe-area-inset-bottom, 0px);
+    --ease: cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100%;
+    background-color: var(--night);
+    background-image:
+      radial-gradient(110% 55% at 50% 0%, #22533d 0%, rgba(34, 83, 61, 0) 72%),
+      linear-gradient(180deg, var(--green) 0%, var(--night) 100%);
+    color: var(--ivory);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-user-select: none; user-select: none;
+  }
+  body.locked { overflow: hidden; }
+  h1, h2, p { margin: 0; }
+  button { font: inherit; color: inherit; -webkit-appearance: none; appearance: none; background: none; border: 0; padding: 0; }
+
+  /* Embers drifting up, like the air on Diwali night. */
+  .embers { position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; overflow: hidden; }
+  .ember {
+    position: absolute;
+    bottom: -10px;
+    border-radius: 50%;
+    background: #ffd58a;
+    box-shadow: 0 0 8px 2px rgba(255, 196, 92, 0.55);
+    opacity: 0;
+    -webkit-animation: rise-up linear infinite;
+            animation: rise-up linear infinite;
+  }
+  @-webkit-keyframes rise-up {
+    0% { opacity: 0; -webkit-transform: translate3d(0, 0, 0); }
+    12% { opacity: 0.8; }
+    80% { opacity: 0.35; }
+    100% { opacity: 0; -webkit-transform: translate3d(var(--drift, 20px), -105vh, 0); }
+  }
+  @keyframes rise-up {
+    0% { opacity: 0; transform: translate3d(0, 0, 0); }
+    12% { opacity: 0.8; }
+    80% { opacity: 0.35; }
+    100% { opacity: 0; transform: translate3d(var(--drift, 20px), -105vh, 0); }
+  }
+
+  /* ---------- Choose screen ---------- */
+  .choose {
+    position: relative;
+    display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+    max-width: 480px;
+    min-height: var(--app-h);
+    margin: 0 auto;
+    padding: calc(18px + var(--safe-t)) 16px calc(16px + var(--safe-b));
+  }
+  .head {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    -webkit-flex-shrink: 0; flex-shrink: 0;
+    padding-bottom: 18px;
+    -webkit-transform-origin: 50% 50%; transform-origin: 50% 50%;
+  }
+  .diya { display: block; width: 52px; height: 44px; margin: 0 auto 2px; overflow: visible; }
+  .flame {
+    -webkit-transform-origin: 26px 21px; transform-origin: 26px 21px;
+    -webkit-animation: flicker 1.7s ease-in-out infinite;
+            animation: flicker 1.7s ease-in-out infinite;
+  }
+  .halo { -webkit-animation: breathe 2.4s ease-in-out infinite; animation: breathe 2.4s ease-in-out infinite; }
+  @-webkit-keyframes flicker {
+    0%, 100% { -webkit-transform: scale(1, 1) rotate(-2deg); }
+    35% { -webkit-transform: scale(0.92, 1.08) rotate(2deg); }
+    65% { -webkit-transform: scale(1.04, 0.95) rotate(-1deg); }
+  }
+  @keyframes flicker {
+    0%, 100% { transform: scale(1, 1) rotate(-2deg); }
+    35% { transform: scale(0.92, 1.08) rotate(2deg); }
+    65% { transform: scale(1.04, 0.95) rotate(-1deg); }
+  }
+  @-webkit-keyframes breathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.9; } }
+  @keyframes breathe { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.9; } }
+
+  .word {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 46px;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    color: var(--ivory);
+    text-shadow: 0 0 28px rgba(233, 196, 106, 0.25);
+  }
+  .word span { display: inline-block; }
+  /* Same lockup as on the card screen: the name, then "Diwali" in gold italic. */
+  .word em {
+    margin-left: 0.3em;
+    font-style: italic;
+    font-size: 0.77em;
+    color: var(--gold);
+    -webkit-transition: opacity 0.6s ease 0.1s; transition: opacity 0.6s ease 0.1s;
+  }
+
+  .grid {
+    position: relative;
+    z-index: 1;
+    -webkit-box-flex: 1; -webkit-flex: 1 1 auto; flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(5, minmax(60px, 1fr));
+    grid-gap: 10px;
+    gap: 10px;
+  }
+  .tile {
+    position: relative;
+    display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+    min-width: 0;
+    padding: 10px 16px;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    cursor: pointer;
+    overflow: hidden;
+    -webkit-transition: -webkit-transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+            transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .tile:active { -webkit-transform: scale(0.97); transform: scale(0.97); background: rgba(233, 196, 106, 0.1); }
+  .tile:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .was {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 0.72em;
+    color: var(--ivory-3);
+    text-decoration: line-through;
+    -webkit-text-decoration-color: rgba(250, 248, 245, 0.55); text-decoration-color: rgba(250, 248, 245, 0.55);
+    white-space: nowrap;
+  }
+  .tile-head {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1.15;
+    color: var(--ivory);
+  }
+  .tile-sub { margin-top: 3px; font-size: 12.5px; line-height: 1.25; color: var(--ivory-2); }
+
+  /* ---------- Opening sequence ---------- */
+  .intro .grid .tile { opacity: 0; }
+  .tile.enter {
+    -webkit-animation: tile-in 0.7s var(--ease) both;
+            animation: tile-in 0.7s var(--ease) both;
+  }
+  @-webkit-keyframes tile-in { from { opacity: 0; -webkit-transform: translateY(18px) scale(0.96); } to { opacity: 1; -webkit-transform: none; } }
+  @keyframes tile-in { from { opacity: 0; transform: translateY(18px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+  /* Opening: a polish bottle pours itself into a diya. Sits over the page and
+     hands over to the header lamp and name at the end. */
+  .splash {
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    z-index: 40;
+    display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+  }
+  .splash[hidden] { display: none; }
+  .splash-bg {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background-color: var(--night);
+    background-image:
+      radial-gradient(110% 55% at 50% 0%, #22533d 0%, rgba(34, 83, 61, 0) 72%),
+      linear-gradient(180deg, var(--green) 0%, var(--night) 100%);
+    -webkit-transition: opacity 0.7s ease; transition: opacity 0.7s ease;
+  }
+  .splash.leaving .splash-bg { opacity: 0; }
+  .splash.out { opacity: 0; -webkit-transition: opacity 0.6s ease; transition: opacity 0.6s ease; }
+  .splash.leaving, .splash.out { pointer-events: none; }
+  .splash-stage { position: relative; text-align: center; opacity: 0; }
+  .splash svg {
+    display: block;
+    width: 180px; height: 186px;
+    margin: 0 auto;
+    overflow: visible;
+    -webkit-transform-origin: 0 0; transform-origin: 0 0;
+  }
+  .splash-word {
+    display: inline-block;
+    margin-top: 6px;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 34px;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+    color: var(--ivory);
+    -webkit-transform-origin: 0 0; transform-origin: 0 0;
+  }
+  .splash.leaving svg, .splash.leaving .splash-word {
+    -webkit-transition: -webkit-transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+            transition: transform 0.8s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .intro .head .diya, .intro .head .word-name, .intro .head .word em { opacity: 0; }
+
+  /* ---------- Scratch sheet ---------- */
+  .sheet {
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    z-index: 20;
+    display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+    padding: calc(64px + var(--safe-t)) 20px calc(28px + var(--safe-b));
+    background-color: var(--night);
+    background-image:
+      radial-gradient(90% 45% at 50% 30%, rgba(233, 196, 106, 0.1) 0%, rgba(233, 196, 106, 0) 70%),
+      linear-gradient(180deg, #12301f 0%, var(--night) 100%);
+    opacity: 0;
+    visibility: hidden;
+    -webkit-transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+            transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sheet.open {
+    opacity: 1;
+    visibility: visible;
+    -webkit-transition: opacity 0.35s ease; transition: opacity 0.35s ease;
+  }
+  .inner {
+    margin: auto 0;
+    width: 100%;
+    max-width: 340px;
+    text-align: center;
+    -webkit-transform: translateY(22px) scale(0.97);
+            transform: translateY(22px) scale(0.97);
+    -webkit-transition: -webkit-transform 0.55s var(--ease);
+            transition: transform 0.55s var(--ease);
+  }
+  .sheet.open .inner { -webkit-transform: none; transform: none; }
+  .s-brand {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--ivory);
+    letter-spacing: 0.01em;
+  }
+  .s-brand em { font-style: italic; color: var(--gold); font-size: 17px; margin-left: 4px; }
+  h2 {
+    margin-top: 22px;
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 30px;
+    line-height: 1.12;
+  }
+  .s-detail { margin-top: 8px; font-size: 15px; color: var(--ivory-2); }
+  .s-note { margin-top: 4px; font-size: 13px; color: var(--pink); }
+
+  .card {
+    position: relative;
+    height: 190px;
+    margin-top: 22px;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(233, 196, 106, 0.45);
+    -webkit-touch-callout: none;
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+  }
+  /* A slow sheen across untouched foil says "touch me" without words. */
+  .card.fresh::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: -60%;
+    width: 45%;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+    -webkit-animation: sheen 2.8s ease-in-out 0.6s infinite;
+            animation: sheen 2.8s ease-in-out 0.6s infinite;
+  }
+  @-webkit-keyframes sheen { 0% { -webkit-transform: translateX(0) skewX(-12deg); } 55%, 100% { -webkit-transform: translateX(380%) skewX(-12deg); } }
+  @keyframes sheen { 0% { transform: translateX(0) skewX(-12deg); } 55%, 100% { transform: translateX(380%) skewX(-12deg); } }
+  .card.pop { -webkit-animation: pop 0.9s var(--ease); animation: pop 0.9s var(--ease); }
+  @-webkit-keyframes pop {
+    0% { -webkit-transform: scale(1); }
+    30% { -webkit-transform: scale(1.045); box-shadow: 0 20px 60px rgba(233, 196, 106, 0.55), 0 0 0 2px rgba(233, 196, 106, 0.9); }
+    100% { -webkit-transform: scale(1); }
+  }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    30% { transform: scale(1.045); box-shadow: 0 20px 60px rgba(233, 196, 106, 0.55), 0 0 0 2px rgba(233, 196, 106, 0.9); }
+    100% { transform: scale(1); }
+  }
+  .card.pop .prize::after {
+    content: "";
+    position: absolute;
+    top: 0; bottom: 0; left: -60%;
+    width: 50%;
+    background: linear-gradient(100deg, rgba(255, 255, 255, 0) 0%, rgba(255, 236, 190, 0.85) 50%, rgba(255, 255, 255, 0) 100%);
+    -webkit-animation: sheen 1.1s ease-out 0.15s 1 both;
+            animation: sheen 1.1s ease-out 0.15s 1 both;
+    pointer-events: none;
+  }
+  .prize {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-orient: vertical; -webkit-flex-direction: column; flex-direction: column;
+    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+    padding: 18px;
+    overflow: hidden;
+    background:
+      radial-gradient(90% 80% at 50% 0%, #fff 0%, rgba(255, 255, 255, 0) 70%),
+      linear-gradient(160deg, var(--ivory) 0%, var(--pink-soft) 100%);
+    color: var(--ink-green);
+    visibility: hidden;
+  }
+  /* Inherit, not visible: a visible child would stay tappable over the grid after the sheet closes. */
+  .prize.ready { visibility: inherit; }
+  .p-label {
+    font-size: 10.5px;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--rose);
+    font-weight: 700;
+  }
+  .code {
+    display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+    margin-top: 12px;
+    padding: 12px 14px 12px 18px;
+    border: 1.5px dashed rgba(22, 58, 44, 0.35);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    -webkit-transition: background-color 0.2s ease, border-color 0.2s ease, -webkit-transform 0.15s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  }
+  .code:active { -webkit-transform: scale(0.97); transform: scale(0.97); }
+  .code-text {
+    font-family: ui-monospace, "SF Mono", Menlo, "Roboto Mono", Consolas, monospace;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink-green);
+  }
+  .code-icon { position: relative; width: 20px; height: 20px; margin-left: 12px; -webkit-flex-shrink: 0; flex-shrink: 0; }
+  .code-icon svg { position: absolute; top: 0; left: 0; -webkit-transition: opacity 0.2s ease, -webkit-transform 0.25s var(--ease); transition: opacity 0.2s ease, transform 0.25s var(--ease); }
+  .code-icon .tick { opacity: 0; -webkit-transform: scale(0.5); transform: scale(0.5); }
+  .code.done { border-style: solid; border-color: var(--ink-green); background: #fff; }
+  .code.done .copy-i { opacity: 0; -webkit-transform: scale(0.5); transform: scale(0.5); }
+  .code.done .tick { opacity: 1; -webkit-transform: none; transform: none; }
+  .p-hint {
+    margin-top: 10px;
+    height: 16px;
+    font-size: 12.5px;
+    color: rgba(22, 58, 44, 0.6);
+  }
+
+  .foil {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    touch-action: none;
+    cursor: pointer;
+    -webkit-transition: opacity 0.55s ease; transition: opacity 0.55s ease;
+  }
+  .foil.gone { opacity: 0; pointer-events: none; }
+
+  .below { margin-top: 22px; min-height: 92px; }
+  .after {
+    opacity: 0;
+    -webkit-transform: translateY(10px);
+            transform: translateY(10px);
+    pointer-events: none;
+    -webkit-transition: opacity 0.5s ease 0.35s, -webkit-transform 0.5s var(--ease) 0.35s;
+            transition: opacity 0.5s ease 0.35s, transform 0.5s var(--ease) 0.35s;
+  }
+  .revealed .after { opacity: 1; -webkit-transform: none; transform: none; pointer-events: auto; }
+  .claim {
+    display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+    -webkit-box-pack: center; -webkit-justify-content: center; justify-content: center;
+    width: 100%;
+    padding: 16px 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #f6e2a8 0%, var(--gold) 45%, var(--gold-deep) 100%);
+    color: var(--ink-green);
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+    -webkit-transition: -webkit-transform 0.15s ease; transition: transform 0.15s ease;
+  }
+  .claim:active { -webkit-transform: scale(0.98); transform: scale(0.98); }
+  .claim svg { margin-right: 10px; -webkit-flex-shrink: 0; flex-shrink: 0; }
+  .fine { margin-top: 12px; font-size: 12.5px; color: var(--ivory-3); }
+
+  .back {
+    position: absolute;
+    top: calc(10px + var(--safe-t)); left: 6px;
+    display: -webkit-box; display: -webkit-flex; display: flex;
+    -webkit-box-align: center; -webkit-align-items: center; align-items: center;
+    padding: 10px 12px;
+    color: var(--ivory-2);
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .back svg { margin-right: 6px; -webkit-flex-shrink: 0; flex-shrink: 0; }
+  .back span {
+    text-decoration: underline;
+    -webkit-text-decoration-color: rgba(250, 248, 245, 0.35); text-decoration-color: rgba(250, 248, 245, 0.35);
+    text-underline-offset: 4px;
+  }
+  .back:active { color: var(--ivory); }
+
+  #fx {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  /* Short screens: drop the lamp and tighten up so all ten still fit. */
+  @media (max-height: 640px) {
+    .diya { display: none; }
+    .word { font-size: 38px; }
+    .head { padding-bottom: 12px; }
+    .grid { grid-gap: 8px; gap: 8px; grid-template-rows: repeat(5, minmax(56px, 1fr)); }
+    .tile-head { font-size: 16px; }
+    .tile-sub { font-size: 12px; }
+    .card { height: 176px; margin-top: 18px; }
+    h2 { font-size: 26px; margin-top: 16px; }
+  }
+  @media (max-width: 400px) {
+    .claim { font-size: 15.5px; }
+  }
+  @media (max-width: 350px) {
+    .tile { padding: 8px 12px; }
+    .tile-head { font-size: 15.5px; }
+    .code-text { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ember, .flame, .halo, .card.fresh::after { -webkit-animation: none !important; animation: none !important; }
+    .inner { -webkit-transform: none; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-bg"></div>
+  <div class="splash-stage" id="splash-stage">
+    <svg id="splash-svg" viewBox="0 0 160 165">
+      <defs>
+        <radialGradient id="m-halo-g"><stop offset="0%" stop-color="#ffd27a" stop-opacity="0.85"/><stop offset="100%" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="m-cap-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%"/><stop offset="55%"/><stop offset="100%"/></linearGradient>
+        <linearGradient id="m-pool-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%"/><stop offset="100%"/></linearGradient>
+        <linearGradient id="m-body-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#faf8f5"/><stop offset="100%" stop-color="#e9e3dc"/></linearGradient>
+        <clipPath id="m-clip"><path id="m-clip-path"/></clipPath>
+      </defs>
+      <circle id="m-halo" cx="80" cy="108.7" r="25" fill="url(#m-halo-g)" opacity="0"/>
+      <path id="m-pool" fill="url(#m-pool-g)"/>
+      <path id="m-stream" fill="none" stroke="#efb3c2" stroke-width="3.2" stroke-linecap="round"/>
+      <path id="m-body" fill="url(#m-body-g)"/>
+      <path id="m-glass" fill="#163a2c"/>
+      <rect id="m-liquid" x="-80" y="0" width="320" height="300" fill="#f2c4cf" clip-path="url(#m-clip)"/>
+      <path id="m-neck" fill="#faf8f5"/>
+      <path id="m-cap" fill="url(#m-cap-g)"/>
+    </svg>
+    <div class="splash-word" id="splash-word">Nakrahh</div>
+  </div>
+</div>
+<div class="embers" id="embers" aria-hidden="true"></div>
+
+<main class="choose">
+  <header class="head" id="head">
+    <svg class="diya" viewBox="0 0 52 44" aria-hidden="true">
+      <defs>
+        <radialGradient id="g-glow"><stop offset="0%" stop-color="#ffd27a" stop-opacity="0.85"/><stop offset="100%" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+        <linearGradient id="g-flame" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fff4c2"/><stop offset="55%" stop-color="#ffc24a"/><stop offset="100%" stop-color="#f08a24"/></linearGradient>
+        <linearGradient id="g-bowl" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f3d98b"/><stop offset="100%" stop-color="#b8863a"/></linearGradient>
+      </defs>
+      <circle class="halo" cx="26" cy="14" r="16" fill="url(#g-glow)"/>
+      <path class="flame" d="M26 2 C30 8 31 12 29.5 16 C28.2 18.8 23.8 18.8 22.5 16 C21 12 22 8 26 2 Z" fill="url(#g-flame)"/>
+      <path class="bowl" d="M4 23 L48 23 C47 33 38 40 26 40 C14 40 5 33 4 23 Z" fill="url(#g-bowl)"/>
+    </svg>
+    <h1 class="word" id="word"><span class="word-name">Nakrahh</span><em>Diwali</em></h1>
+  </header>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="s-head" aria-hidden="true">
+  <button class="back" id="back" type="button">
+    <svg width="9" height="15" viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1.5L1.5 7.5l6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Back to offers</span>
+  </button>
+  <div class="inner" id="inner">
+    <div class="s-brand">Nakrahh<em>Diwali</em></div>
+    <h2 id="s-head"></h2>
+    <p class="s-detail" id="s-detail"></p>
+    <p class="s-note" id="s-note"></p>
+
+    <div class="card" id="card">
+      <div class="prize" id="prize">
+        <div class="p-label">Your code</div>
+        <button class="code" id="code" type="button" aria-label="Copy code">
+          <span class="code-text" id="code-text"></span>
+          <span class="code-icon" aria-hidden="true">
+            <svg class="copy-i" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#163a2c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+            <svg class="tick" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#163a2c" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+          </span>
+        </button>
+        <div class="p-hint" id="p-hint"></div>
+      </div>
+    </div>
+
+    <div class="below">
+      <div class="after">
+        <a class="claim" id="claim" href="https://ig.me/m/nakrahh" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#163a2c" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#163a2c" stroke="none"/></svg>
+          Claim on Instagram
+        </a>
+        <p class="fine">DM us your code · One offer each</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+(function () {
+  "use strict";
+
+  var OFFERS = [
+    { tile: "10% off", tileSub: "Any service you love", head: "10% off", detail: "On any nail service you love", note: "For services above ₹499", code: "DIWALI10" },
+    { tile: "₹100 off", tileSub: "On gel polish", head: "₹100 off", detail: "On gel polish for your hands and toes", code: "DIWALIGEL100" },
+    { tile: "20% off for two", tileSub: "Bring a friend along", head: "20% off for two", detail: "On gel extensions for you and the friend you bring along", code: "DIWALIDUO20" },
+    { tile: "Free nail art", tileSub: "For a nail you pick", head: "Free nail art", detail: "A little art for a nail of your choice, on us", code: "DIWALIART" },
+    { tile: "₹1,499", was: "₹1,749", tileSub: "Gift voucher", head: "₹1,499", detail: "A Nakrahh gift voucher worth ₹1,749, for you or someone you love", code: "DIWALIGIFT" },
+    { tile: "Free 3D flower", tileSub: "For a nail", head: "Free 3D flower art", detail: "A 3D flower for a nail, on us", note: "Available with extensions", code: "DIWALIFLOWER" },
+    { tile: "Free stickers", tileSub: "Up to 6 per set", head: "Free nail stickers", detail: "Up to 6 stickers per set, on us", code: "DIWALISTICKER" },
+    { tile: "₹10 French tips", tileSub: "For each nail", head: "French tips at ₹10", detail: "Just ₹10 for each nail", code: "DIWALIFRENCH" },
+    { tile: "10% off weekdays", tileSub: "11 AM – 4 PM", head: "10% off on weekdays", detail: "On any nail service you book for a weekday between 11 AM and 4 PM", note: "Except public holidays", code: "DIWALIWEEKDAY" },
+    { tile: "₹200 off", tileSub: "On your next visit", head: "₹200 off", detail: "On gel extensions when you come back for your second visit", code: "DIWALI200" }
+  ];
+  var reduceMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  var raf = window.requestAnimationFrame || function (fn) { return setTimeout(fn, 16); };
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, value) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (value != null) n.textContent = value;
+    return n;
+  }
+
+  /* Real visible height, so the grid fits on browsers without dvh. */
+  function setHeight() { document.documentElement.style.setProperty("--app-h", window.innerHeight + "px"); }
+  setHeight();
+  window.addEventListener("resize", setHeight);
+
+  /* ---------- Haptics ----------
+     Android: the vibration API. iPhone (iOS 18+): Safari has no vibration
+     API, but toggling a native switch control plays the system tap. Older
+     iPhones simply stay silent. */
+  var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  function iosTap() {
+    try {
+      var label = document.createElement("label");
+      var input = document.createElement("input");
+      input.type = "checkbox";
+      input.setAttribute("switch", "");
+      label.appendChild(input);
+      label.style.display = "none";
+      document.head.appendChild(label);
+      label.click();
+      document.head.removeChild(label);
+    } catch (e) { /* ignore */ }
+  }
+  function haptic(kind) {
+    var patterns = { tick: 6, tap: 12, success: [18, 70, 28, 70, 45], pop: 14 };
+    if (!isIOS && navigator.vibrate) {
+      try { navigator.vibrate(patterns[kind] || 10); } catch (e) { /* ignore */ }
+      return;
+    }
+    if (isIOS) {
+      iosTap();
+      if (kind === "success") { setTimeout(iosTap, 90); setTimeout(iosTap, 190); }
+    }
+  }
+
+  /* ---------- Embers ---------- */
+  if (!reduceMotion) {
+    var embers = $("embers");
+    for (var s = 0; s < 14; s++) {
+      var d = el("span", "ember");
+      var size = (2 + Math.random() * 2.5).toFixed(1) + "px";
+      var dur = 9 + Math.random() * 8;
+      d.style.width = d.style.height = size;
+      d.style.left = (Math.random() * 100).toFixed(1) + "%";
+      d.style.setProperty("--drift", ((Math.random() - 0.5) * 80).toFixed(0) + "px");
+      d.style.webkitAnimationDuration = d.style.animationDuration = dur.toFixed(1) + "s";
+      d.style.webkitAnimationDelay = d.style.animationDelay = (-Math.random() * dur).toFixed(1) + "s";
+      embers.appendChild(d);
+    }
+  }
+
+  // The price you pay, then the full value struck through: "₹1,499 ₹1,749".
+  function withWas(node, was) {
+    if (was) {
+      var w = el("s", "was", was);
+      w.setAttribute("aria-label", "worth " + was);
+      node.appendChild(document.createTextNode(" "));
+      node.appendChild(w);
+    }
+    return node;
+  }
+
+  /* ---------- Tiles ---------- */
+  var grid = $("grid");
+  var tiles = [];
+  OFFERS.forEach(function (o, i) {
+    var b = el("button", "tile");
+    b.type = "button";
+    b.appendChild(withWas(el("span", "tile-head", o.tile), o.was));
+    b.appendChild(el("span", "tile-sub", o.tileSub));
+    b.addEventListener("click", function () {
+      if (Date.now() < ignoreTapsUntil) return;
+      haptic("tap");
+      openSheet(i);
+    });
+    grid.appendChild(b);
+    tiles.push(b);
+  });
+
+  /* ---------- Opening sequence ----------
+     The cap twists off a nail polish bottle, the bottle tips and pours, and
+     the pink puddle gathers itself up into a gold diya while the cap settles
+     on it as the flame. The lamp and the name then glide up into the page
+     header, so the opening hands over to the page without a cut. Shapes that
+     change into each other are built from the same eight curves, so every
+     point slides to its partner. */
+  var ignoreTapsUntil = 0;
+
+  function showTiles(stagger) {
+    tiles.forEach(function (t, i) {
+      t.style.webkitAnimationDelay = t.style.animationDelay = (stagger ? i * 0.055 : 0).toFixed(3) + "s";
+      t.classList.add("enter");
+    });
+  }
+
+  // Every shape is a start point plus eight cubic curves (50 numbers).
+  function shape(x, y) {
+    var a = [x, y];
+    a.line = function (x1, y1, x2, y2) { a.push(x1 + (x2 - x1) / 3, y1 + (y2 - y1) / 3, x1 + 2 * (x2 - x1) / 3, y1 + 2 * (y2 - y1) / 3, x2, y2); };
+    a.cur = function () { a.push.apply(a, arguments); };
+    return a;
+  }
+  function roundRect(x, y, w, h, rt, rb) {
+    var kt = 0.5523 * rt, kb = 0.5523 * rb, a = shape(x + rt, y);
+    a.line(x + rt, y, x + w - rt, y);
+    a.cur(x + w - rt + kt, y, x + w, y + rt - kt, x + w, y + rt);
+    a.line(x + w, y + rt, x + w, y + h - rb);
+    a.cur(x + w, y + h - rb + kb, x + w - rb + kb, y + h, x + w - rb, y + h);
+    a.line(x + w - rb, y + h, x + rb, y + h);
+    a.cur(x + rb - kb, y + h, x, y + h - rb + kb, x, y + h - rb);
+    a.line(x, y + h - rb, x, y + rt);
+    a.cur(x, y + rt - kt, x + rt - kt, y, x + rt, y);
+    return a;
+  }
+  // A lamp bowl: flat rim, rounded belly.
+  function bowl(L, R, top, bottom) {
+    var cx = (L + R) / 2, w = R - L, h = bottom - top, e = w * 0.04, f = w * 0.015, a = shape(L + e, top);
+    a.line(L + e, top, R - e, top);
+    a.cur(R - f, top, R, top + f, R, top + e);
+    a.cur(R, top + h * 0.45, cx + w * 0.38, bottom - h * 0.05, cx + w * 0.26, bottom - h * 0.015);
+    a.cur(cx + w * 0.22, bottom, cx + w * 0.18, bottom, cx + w * 0.14, bottom);
+    a.line(cx + w * 0.14, bottom, cx - w * 0.14, bottom);
+    a.cur(cx - w * 0.18, bottom, cx - w * 0.22, bottom, cx - w * 0.26, bottom - h * 0.015);
+    a.cur(cx - w * 0.38, bottom - h * 0.05, L, top + h * 0.45, L, top + e);
+    a.cur(L, top + f, L + f, top, L + e, top);
+    return a;
+  }
+  // A puddle on the floor: domed top, flat underside. Same curves as the bowl.
+  function puddle(cx, w, floor, h) {
+    var L = cx - w / 2, R = cx + w / 2, e = w * 0.04, f = w * 0.015, bottom = floor + h * 0.15, a = shape(L + e, floor);
+    a.cur(L + w * 0.3, floor - h, R - w * 0.3, floor - h, R - e, floor);
+    a.cur(R - f, floor, R, floor + f * 0.2, R, floor + h * 0.05);
+    a.cur(R, floor + h * 0.1, cx + w * 0.38, bottom, cx + w * 0.26, bottom);
+    a.cur(cx + w * 0.22, bottom, cx + w * 0.18, bottom, cx + w * 0.14, bottom);
+    a.line(cx + w * 0.14, bottom, cx - w * 0.14, bottom);
+    a.cur(cx - w * 0.18, bottom, cx - w * 0.22, bottom, cx - w * 0.26, bottom);
+    a.cur(cx - w * 0.38, bottom, L, floor + h * 0.1, L, floor + h * 0.05);
+    a.cur(L, floor + f * 0.2, L + f, floor, L + e, floor);
+    return a;
+  }
+  function flameShape(cx, ty, by, fw) {
+    var h = by - ty, a = shape(cx - 0.3, ty);
+    a.line(cx - 0.3, ty, cx + 0.3, ty);
+    a.cur(cx + 0.6, ty + 1.5, cx + fw * 0.1, ty + h * 0.15, cx + fw * 0.18, ty + h * 0.25);
+    a.cur(cx + fw * 0.3, ty + h * 0.4, cx + fw / 2, by - fw * 0.75, cx + fw / 2, by - fw * 0.45);
+    a.cur(cx + fw / 2, by - fw * 0.15, cx + fw * 0.35, by, cx + fw * 0.2, by);
+    a.line(cx + fw * 0.2, by, cx - fw * 0.2, by);
+    a.cur(cx - fw * 0.35, by, cx - fw / 2, by - fw * 0.15, cx - fw / 2, by - fw * 0.45);
+    a.cur(cx - fw / 2, by - fw * 0.75, cx - fw * 0.3, ty + h * 0.4, cx - fw * 0.18, ty + h * 0.25);
+    a.cur(cx - fw * 0.1, ty + h * 0.15, cx - 0.6, ty + 1.5, cx - 0.3, ty);
+    return a;
+  }
+  // Rotate a shape about (cx, cy), then shift it.
+  function shift(a, tx, ty, deg, cx, cy) {
+    var r = deg * Math.PI / 180, c = Math.cos(r), s = Math.sin(r), o = [];
+    for (var i = 0; i < a.length; i += 2) {
+      var x = a[i] - cx, y = a[i + 1] - cy;
+      o.push(cx + x * c - y * s + tx, cy + x * s + y * c + ty);
+    }
+    return o;
+  }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function phase(now, start, len) { return clamp01((now - start) / len); }
+  function ease(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+  function easeOut(t) { return 1 - Math.pow(1 - t, 3); }
+  function pathAt(from, to, t) {
+    var d = "M" + lerp(from[0], to[0], t).toFixed(2) + " " + lerp(from[1], to[1], t).toFixed(2);
+    for (var i = 2; i < 50; i += 6) {
+      d += "C";
+      for (var j = 0; j < 6; j++) d += (j ? " " : "") + lerp(from[i + j], to[i + j], t).toFixed(2);
+    }
+    return d + "Z";
+  }
+  function pathOf(a) { return pathAt(a, a, 0); }
+  function rgb(c) { return [parseInt(c.substr(1, 2), 16), parseInt(c.substr(3, 2), 16), parseInt(c.substr(5, 2), 16)]; }
+  function mix(c1, c2, t) {
+    var a = rgb(c1), b = rgb(c2);
+    var h = function (v) { var s = Math.round(v).toString(16); return s.length < 2 ? "0" + s : s; };
+    return "#" + h(lerp(a[0], b[0], t)) + h(lerp(a[1], b[1], t)) + h(lerp(a[2], b[2], t));
+  }
+
+  // The bottle is traced from the Nakrahh icon. The finished diya matches the
+  // header lamp's proportions exactly, so the hand-over at the end is invisible.
+  var CAP = roundRect(62.5, 29.5, 35, 37, 11, 11);
+  var NECK = roundRect(72.5, 65, 15, 10, 0.5, 0.5);
+  var BODY = roundRect(44.4, 73.6, 71.2, 76.2, 22, 22);
+  var GLASS = roundRect(50.6, 79.8, 58.8, 63.8, 16, 16);
+  var PIVOT = [80, 107], MOUTH = [80, 65], LEVEL = 109, DEPTH = 143.6 - LEVEL;
+  var TILT = { deg: 125, tx: -46.4, ty: -35.1 };
+  var CAP_C = [80, 48];
+  var LIFT = { tx: 0, ty: -14, deg: -10 }, HOVER = { tx: 28, ty: -22, deg: 14 };
+  var FLOOR = 150;
+  var POOL = puddle(80, 54, FLOOR, 4);
+  var LAMP = bowl(45, 115, 123, FLOOR);
+  var FLAME = flameShape(80, 89.6, 116.3, 14.3);
+
+  function playIntro() {
+    var splash = $("splash"), stage = $("splash-stage"), svg = $("splash-svg"), name = $("splash-word");
+    var m = {
+      body: $("m-body"), glass: $("m-glass"), neck: $("m-neck"), liquid: $("m-liquid"), clip: $("m-clip-path"),
+      cap: $("m-cap"), stream: $("m-stream"), pool: $("m-pool"), halo: $("m-halo")
+    };
+    var capStops = $("m-cap-g").getElementsByTagName("stop");
+    var poolStops = $("m-pool-g").getElementsByTagName("stop");
+    document.body.classList.add("intro");
+
+    var t0 = Date.now(), finished = false, leaving = false, streamLen = 0;
+
+    function frame() {
+      if (finished || leaving) return;
+      var now = Date.now() - t0;
+
+      // 0–0.5s: the bottle and the name appear.
+      var appear = ease(phase(now, 0, 500));
+      stage.style.opacity = appear;
+      stage.style.webkitTransform = stage.style.transform = "translateY(" + ((1 - appear) * 8).toFixed(1) + "px)";
+
+      // 0.45–1.35s: the cap twists off and drifts aside.
+      var lift = easeOut(phase(now, 450, 400)), drift = ease(phase(now, 850, 500));
+      var ctx_ = lerp(lerp(0, LIFT.tx, lift), HOVER.tx, drift);
+      var cty = lerp(lerp(0, LIFT.ty, lift), HOVER.ty, drift);
+      var cdeg = lerp(lerp(0, LIFT.deg, lift), HOVER.deg, drift);
+      var capHere = shift(CAP, ctx_, cty, cdeg, CAP_C[0], CAP_C[1]);
+
+      // 0.85–1.35s: the bottle tips over to pour.
+      var tilt = ease(phase(now, 850, 500));
+      var deg = TILT.deg * tilt, tx = TILT.tx * tilt, ty = TILT.ty * tilt;
+      var glass = shift(GLASS, tx, ty, deg, PIVOT[0], PIVOT[1]);
+      m.body.setAttribute("d", pathOf(shift(BODY, tx, ty, deg, PIVOT[0], PIVOT[1])));
+      m.glass.setAttribute("d", pathOf(glass));
+      m.neck.setAttribute("d", pathOf(shift(NECK, tx, ty, deg, PIVOT[0], PIVOT[1])));
+      m.clip.setAttribute("d", pathOf(glass));
+
+      // The polish stays level inside the glass and drains as it pours.
+      var lowest = -1e9;
+      for (var i = 1; i < glass.length; i += 2) if (glass[i] > lowest) lowest = glass[i];
+      var left = 1 - ease(phase(now, 1350, 600));
+      m.liquid.setAttribute("y", (lowest - left * DEPTH).toFixed(2));
+
+      // 1.35–2.15s: a ribbon of polish falls from the neck to the floor.
+      if (now >= 1350 && !streamLen) {
+        var mouth = shift(MOUTH, TILT.tx, TILT.ty, TILT.deg, PIVOT[0], PIVOT[1]);
+        var r = TILT.deg * Math.PI / 180, dx = Math.sin(r), dy = -Math.cos(r);
+        m.stream.setAttribute("d", "M" + (mouth[0] + dx).toFixed(2) + " " + (mouth[1] + dy).toFixed(2) +
+          "Q" + (mouth[0] + dx * 12).toFixed(2) + " " + (mouth[1] + dy * 12).toFixed(2) + " 80 " + (FLOOR - 1));
+        streamLen = m.stream.getTotalLength();
+        m.stream.setAttribute("stroke-dasharray", streamLen + " " + streamLen);
+      }
+      if (streamLen) {
+        var pourIn = ease(phase(now, 1350, 220)), pourOut = ease(phase(now, 1900, 260));
+        m.stream.setAttribute("stroke-dashoffset", (streamLen * (1 - pourIn) - streamLen * pourOut).toFixed(2));
+        m.stream.setAttribute("opacity", pourOut >= 1 ? "0" : "1");
+      }
+
+      // The bottle fades away once it is empty.
+      var gone = (1 - ease(phase(now, 1950, 350))).toFixed(3);
+      m.body.setAttribute("opacity", gone);
+      m.glass.setAttribute("opacity", gone);
+      m.neck.setAttribute("opacity", gone);
+      m.liquid.setAttribute("opacity", gone);
+
+      // 1.5–2.05s the puddle spreads; 2.0–2.7s it gathers up into the lamp.
+      var spread = easeOut(phase(now, 1500, 550)), form = ease(phase(now, 2000, 700));
+      var pool = puddle(80, 54 * spread + 0.01, FLOOR, 4 * spread + 0.01);
+      m.pool.setAttribute("d", pathAt(spread < 1 ? pool : POOL, LAMP, form));
+      poolStops[0].setAttribute("stop-color", mix("#f6d3dc", "#f3d98b", form));
+      poolStops[1].setAttribute("stop-color", mix("#e8a9b8", "#b8863a", form));
+
+      // 2.1–2.8s: the cap comes down onto the lamp and becomes its flame.
+      var light = ease(phase(now, 2100, 700));
+      var flick = now > 2800 ? Math.sin((now - 2800) / 95) * 0.03 : 0;
+      m.cap.setAttribute("d", pathAt(capHere, FLAME, light));
+      m.cap.setAttribute("transform", "translate(80 116.3) scale(" + (1 - flick).toFixed(3) + " " + (1 + flick).toFixed(3) + ") translate(-80 -116.3)");
+      capStops[0].setAttribute("stop-color", mix("#faf8f5", "#fff4c2", light));
+      capStops[1].setAttribute("stop-color", mix("#faf8f5", "#ffc24a", light));
+      capStops[2].setAttribute("stop-color", mix("#efe9e2", "#f08a24", light));
+      m.halo.setAttribute("opacity", (0.7 * ease(phase(now, 2550, 450))).toFixed(3));
+
+      // 3.05s: the lamp and the name glide up into the header.
+      if (now >= 3050) { leave(); return; }
+      raf(frame);
+    }
+
+    function leave() {
+      leaving = true;
+      var lamp = document.querySelector(".head .bowl").getBoundingClientRect();
+      // Measure both names by their text, not their boxes, so the two line up exactly.
+      function textBox(node) { var r = document.createRange(); r.selectNodeContents(node); return r.getBoundingClientRect(); }
+      var word = textBox(document.querySelector(".head .word-name"));
+      if (!lamp.width) {
+        // Short screens have no header lamp: just let the opening fade away.
+        splash.classList.add("out");
+        setTimeout(function () { end(false); }, 600);
+        showTiles(true);
+        return;
+      }
+      var box = svg.getBoundingClientRect(), from = m.pool.getBoundingClientRect();
+      var s = lamp.width / from.width;
+      var dx = lamp.left - box.left - s * (from.left - box.left);
+      var dy = lamp.top - box.top - s * (from.top - box.top);
+      var nbox = name.getBoundingClientRect(), nb = textBox(name), ns = word.width / nb.width;
+      // Scaling runs from the name box's corner; land the text's centre on the header text's centre.
+      var nx = word.left + word.width / 2 - nbox.left - ns * (nb.left + nb.width / 2 - nbox.left);
+      var ny = word.top + word.height / 2 - nbox.top - ns * (nb.top + nb.height / 2 - nbox.top);
+      splash.classList.add("leaving");
+      svg.style.webkitTransform = svg.style.transform = "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px) scale(" + s.toFixed(4) + ")";
+      name.style.webkitTransform = name.style.transform = "translate(" + nx.toFixed(1) + "px," + ny.toFixed(1) + "px) scale(" + ns.toFixed(4) + ")";
+      setTimeout(function () { showTiles(true); }, 300);
+      setTimeout(function () { end(false); }, 820);
+    }
+
+    function end(skipped) {
+      if (finished) return;
+      finished = true;
+      document.removeEventListener("pointerdown", skip, true);
+      document.removeEventListener("touchstart", skip, true);
+      splash.hidden = true;
+      document.body.classList.remove("intro");
+      if (skipped) showTiles(false);
+    }
+    // A tap skips the opening, but should not also open whichever tile was under it.
+    function skip() { ignoreTapsUntil = Date.now() + 500; end(true); }
+    document.addEventListener("pointerdown", skip, true);
+    document.addEventListener("touchstart", skip, true);
+    frame();
+  }
+
+  if (reduceMotion) {
+    $("splash").hidden = true;
+  } else {
+    playIntro();
+  }
+
+  /* ---------- Sheet ---------- */
+  var sheet = $("sheet"), inner = $("inner"), card = $("card"), prize = $("prize");
+  var codeBtn = $("code"), hint = $("p-hint"), claim = $("claim");
+  var current = -1;
+  var foil = null, ctx = null, dpr = Math.min(window.devicePixelRatio || 1, 3);
+  var W = 0, H = 0, drawing = false, last = null, strokes = 0, done = false, started = false, lastTick = 0;
+
+  function openSheet(i) {
+    current = i;
+    var o = OFFERS[i];
+    $("s-head").textContent = o.head;
+    withWas($("s-head"), o.was);
+    $("s-detail").textContent = o.detail;
+    $("s-note").textContent = o.note || "";
+    $("s-note").style.display = o.note ? "" : "none";
+    $("code-text").textContent = o.code;
+    codeBtn.classList.remove("done");
+    hint.textContent = "Tap to copy";
+    inner.classList.remove("revealed");
+    card.classList.remove("pop");
+    prize.classList.remove("ready");
+
+    sheet.classList.add("open");
+    sheet.setAttribute("aria-hidden", "false");
+    document.body.classList.add("locked");
+    try { history.pushState({ sheet: i }, ""); } catch (e) { /* ignore */ }
+
+    if (foil && foil.parentNode) foil.parentNode.removeChild(foil);
+    foil = null;
+    sheet.scrollTop = 0;
+    card.classList.add("fresh");
+    makeFoil();
+  }
+
+  function closeSheet(fromHistory) {
+    if (!sheet.classList.contains("open")) return;
+    sheet.classList.remove("open");
+    sheet.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("locked");
+    drawing = false;
+    if (!fromHistory) { try { history.back(); } catch (e) { /* ignore */ } }
+  }
+  $("back").addEventListener("click", function () { haptic("tap"); closeSheet(false); });
+  // Tapping the empty space around the card also goes back.
+  sheet.addEventListener("click", function (e) { if (e.target === sheet) closeSheet(false); });
+  window.addEventListener("popstate", function () { closeSheet(true); });
+
+  /* ---------- Copy + claim ---------- */
+  function copyText(value, cb) {
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = value;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { ta.setSelectionRange(0, value.length); } catch (e) { /* ignore */ }
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      cb(ok);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(value).then(function () { cb(true); }, fallback);
+    } else {
+      fallback();
+    }
+  }
+  var copyTimer;
+  function copyCode(withHaptic) {
+    if (current < 0) return;
+    copyText(OFFERS[current].code, function (ok) {
+      if (!ok) { hint.textContent = "Press and hold to copy"; return; }
+      if (withHaptic) haptic("pop");
+      codeBtn.classList.add("done");
+      hint.textContent = "Copied";
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () { codeBtn.classList.remove("done"); hint.textContent = "Tap to copy"; }, 2200);
+    });
+  }
+  codeBtn.addEventListener("click", function () { copyCode(true); });
+  // Copy on the way out too, so the code is ready to paste in the chat.
+  claim.addEventListener("click", function () { haptic("tap"); copyCode(false); });
+
+  /* ---------- Scratch foil ---------- */
+  function makeFoil() {
+    done = false; started = false; drawing = false; last = null; strokes = 0;
+    foil = document.createElement("canvas");
+    foil.className = "foil";
+    foil.setAttribute("role", "img");
+    foil.setAttribute("aria-label", "Scratch card. Rub to reveal your code.");
+    card.appendChild(foil);
+    ctx = foil.getContext("2d");
+    bindFoil(foil);
+    raf(function () { paintFoil(); prize.classList.add("ready"); });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function () { if (foil && !started && !done) paintFoil(); });
+    }
+  }
+
+  function paintFoil() {
+    if (!foil) return;
+    var rect = foil.getBoundingClientRect();
+    W = Math.max(1, Math.round(rect.width));
+    H = Math.max(1, Math.round(rect.height));
+    foil.width = W * dpr;
+    foil.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = "source-over";
+
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, "#b8893a");
+    g.addColorStop(0.28, "#f3d98b");
+    g.addColorStop(0.5, "#c99a45");
+    g.addColorStop(0.72, "#f6e2a8");
+    g.addColorStop(1, "#b07d32");
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = "rgba(255,255,255,0.10)";
+    ctx.lineWidth = 1;
+    for (var x = -H; x < W; x += 7) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + H, H); ctx.stroke(); }
+
+    ctx.fillStyle = "rgba(22,58,44,0.26)";
+    var pad = 14;
+    for (var dx = pad; dx <= W - pad; dx += 12) { dot(dx, pad); dot(dx, H - pad); }
+    for (var dy = pad + 12; dy <= H - pad - 12; dy += 12) { dot(pad, dy); dot(W - pad, dy); }
+
+    sparkle(W * 0.16, H * 0.32, 5); sparkle(W * 0.84, H * 0.3, 5);
+    sparkle(W * 0.2, H * 0.74, 4); sparkle(W * 0.8, H * 0.76, 4);
+
+    ctx.fillStyle = "#163a2c";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = "italic 500 27px 'Playfair Display', Georgia, serif";
+    ctx.fillText("Scratch to reveal", W / 2, H / 2);
+  }
+  function dot(x, y) { ctx.beginPath(); ctx.arc(x, y, 1.5, 0, Math.PI * 2); ctx.fill(); }
+  function sparkle(x, y, r) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.fillStyle = "rgba(255,255,255,0.75)";
+    ctx.beginPath();
+    ctx.moveTo(0, -r); ctx.quadraticCurveTo(0, 0, r, 0);
+    ctx.quadraticCurveTo(0, 0, 0, r); ctx.quadraticCurveTo(0, 0, -r, 0);
+    ctx.quadraticCurveTo(0, 0, 0, -r);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function scratchAt(clientX, clientY) {
+    var rect = foil.getBoundingClientRect();
+    var p = { x: clientX - rect.left, y: clientY - rect.top };
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.strokeStyle = ctx.fillStyle = "#000";
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    ctx.lineWidth = 38;
+    ctx.beginPath();
+    if (last) { ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke(); }
+    else { ctx.arc(p.x, p.y, 19, 0, Math.PI * 2); ctx.fill(); }
+    last = p;
+    trail(clientX, clientY);
+    var now = Date.now();
+    if (now - lastTick > 110) { lastTick = now; haptic("tick"); }
+    if (++strokes % 8 === 0) check();
+  }
+  function begin(x, y) {
+    if (done) return;
+    drawing = true;
+    if (!started) { started = true; card.classList.remove("fresh"); }
+    last = null;
+    scratchAt(x, y);
+  }
+  function move(x, y) { if (drawing && !done) scratchAt(x, y); }
+  function end() { if (!drawing) return; drawing = false; last = null; check(); }
+
+  function bindFoil(c) {
+    if (window.PointerEvent) {
+      c.addEventListener("pointerdown", function (e) {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        try { c.setPointerCapture(e.pointerId); } catch (err) { /* ignore */ }
+        e.preventDefault();
+        begin(e.clientX, e.clientY);
+      });
+      c.addEventListener("pointermove", function (e) { e.preventDefault(); move(e.clientX, e.clientY); });
+      c.addEventListener("pointerup", end);
+      c.addEventListener("pointercancel", end);
+      c.addEventListener("lostpointercapture", end);
+    } else {
+      var opts = { passive: false };
+      c.addEventListener("touchstart", function (e) { e.preventDefault(); var t = e.touches[0]; begin(t.clientX, t.clientY); }, opts);
+      c.addEventListener("touchmove", function (e) { e.preventDefault(); var t = e.touches[0]; move(t.clientX, t.clientY); }, opts);
+      c.addEventListener("touchend", end);
+      c.addEventListener("touchcancel", end);
+      c.addEventListener("mousedown", function (e) { begin(e.clientX, e.clientY); });
+      window.addEventListener("mousemove", function (e) { move(e.clientX, e.clientY); });
+      window.addEventListener("mouseup", end);
+    }
+  }
+
+  function check() {
+    if (done || !foil) return;
+    var data;
+    try { data = ctx.getImageData(0, 0, foil.width, foil.height).data; } catch (e) { return; }
+    var step = Math.max(4, Math.round(6 * dpr));
+    var clear = 0, total = 0;
+    for (var y = 0; y < foil.height; y += step) {
+      for (var x = 0; x < foil.width; x += step) {
+        total++;
+        if (data[(y * foil.width + x) * 4 + 3] < 128) clear++;
+      }
+    }
+    if (total && clear / total > 0.5) reveal();
+  }
+
+  function reveal() {
+    if (done) return;
+    done = true;
+    drawing = false;
+    var f = foil;
+    foil = null;
+    f.classList.add("gone");
+    setTimeout(function () { if (f.parentNode) f.parentNode.removeChild(f); }, 600);
+    card.classList.remove("fresh");
+    card.classList.remove("pop");
+    void card.offsetWidth;
+    card.classList.add("pop");
+    inner.classList.add("revealed");
+    haptic("success");
+    celebrate();
+  }
+
+  /* ---------- Fireworks ---------- */
+  var fx = $("fx"), fctx = fx.getContext("2d");
+  var parts = [], rockets = [], flashes = [], running = false, prev = 0;
+  var fRatio = Math.min(window.devicePixelRatio || 1, 2), vw = 0, vh = 0;
+  var GOLDS = ["#fff6d5", "#f6e2a8", "#e9c46a", "#ffcf70"];
+  var PAIRS = [["#e9c46a", "#fff6d5"], ["#f2c4cf", "#e9c46a"], ["#ffcf70", "#ff9a5a"], ["#fff6d5", "#f2c4cf"], ["#9ee6c1", "#e9c46a"]];
+
+  function sizeFx() {
+    vw = window.innerWidth; vh = window.innerHeight;
+    fx.width = vw * fRatio; fx.height = vh * fRatio;
+    fctx.setTransform(fRatio, 0, 0, fRatio, 0, 0);
+  }
+  sizeFx();
+  window.addEventListener("resize", sizeFx);
+
+  function start() { if (!running) { running = true; prev = Date.now(); raf(tick); } }
+  function addPart(p) { if (parts.length < 900) parts.push(p); start(); }
+
+  // Tiny sparks follow the finger while scratching.
+  function trail(x, y) {
+    if (reduceMotion) return;
+    for (var i = 0; i < 3; i++) {
+      var a = Math.random() * Math.PI * 2, sp = 0.5 + Math.random() * 2;
+      addPart({ x: x, y: y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.8, life: 0.45 + Math.random() * 0.4,
+        decay: 0.02, g: 0.05, drag: 0.95, size: 1 + Math.random() * 1.3, color: GOLDS[(Math.random() * GOLDS.length) | 0], crackle: false });
+    }
+  }
+
+  function burst(x, y, c1, c2, count, opts) {
+    opts = opts || {};
+    var n = reduceMotion ? Math.round(count / 2) : count;
+    var speed = opts.speed || 1;
+    flashes.push({ x: x, y: y, r: 26 * speed + 10, life: 1 });
+    for (var i = 0; i < n; i++) {
+      var a = (i / n) * Math.PI * 2 + Math.random() * 0.12;
+      var sp = (1.6 + Math.random() * 2.4) * speed;
+      addPart({ x: x, y: y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
+        life: 1, decay: (opts.long ? 0.008 : 0.013) + Math.random() * 0.008, g: opts.long ? 0.03 : 0.045, drag: 0.972,
+        size: 1.2 + Math.random() * 1.4, color: Math.random() < 0.5 ? c1 : c2, crackle: Math.random() < 0.3 });
+    }
+    start();
+  }
+
+  function rocket(x, ty, pair, delay) {
+    setTimeout(function () {
+      var y0 = vh + 8;
+      rockets.push({ x: x, y: y0, px: x, py: y0, vx: (Math.random() - 0.5) * 0.6, vy: -Math.sqrt(2 * 0.09 * Math.max(40, y0 - ty)), ty: ty, pair: pair });
+      start();
+    }, delay);
+  }
+
+  function celebrate() {
+    var r = card.getBoundingClientRect();
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    // A ring of gold out of the card itself.
+    burst(cx, cy, "#e9c46a", "#fff6d5", 70, { speed: 1.5 });
+    if (reduceMotion) return;
+    // Then a short show above it.
+    var top = Math.max(80, r.top);
+    var shots = [[0.22, 0.45], [0.78, 0.35], [0.5, 0.2], [0.12, 0.7], [0.88, 0.62], [0.38, 0.5], [0.64, 0.58]];
+    shots.forEach(function (s, i) {
+      rocket(vw * s[0], 40 + top * s[1], PAIRS[i % PAIRS.length], 180 + i * 260);
+    });
+    // A golden willow to close.
+    setTimeout(function () { burst(cx, Math.max(70, r.top - 80), "#ffcf70", "#e9c46a", 80, { long: true, speed: 1.2 }); }, 2100);
+  }
+
+  function tick() {
+    var now = Date.now();
+    var dt = Math.min(3, (now - prev) / 16.67);
+    prev = now;
+    fctx.clearRect(0, 0, vw, vh);
+    fctx.globalCompositeOperation = "lighter";
+    fctx.lineCap = "round";
+
+    for (var f = flashes.length - 1; f >= 0; f--) {
+      var fl = flashes[f];
+      fl.life -= 0.06 * dt;
+      if (fl.life <= 0) { flashes.splice(f, 1); continue; }
+      var rad = fl.r * (1.6 - fl.life * 0.6);
+      var grd = fctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, rad);
+      grd.addColorStop(0, "rgba(255,240,200," + (0.55 * fl.life).toFixed(3) + ")");
+      grd.addColorStop(1, "rgba(255,240,200,0)");
+      fctx.globalAlpha = 1;
+      fctx.fillStyle = grd;
+      fctx.beginPath(); fctx.arc(fl.x, fl.y, rad, 0, Math.PI * 2); fctx.fill();
+    }
+
+    for (var k = rockets.length - 1; k >= 0; k--) {
+      var rk = rockets[k];
+      rk.px = rk.x; rk.py = rk.y;
+      rk.vy += 0.09 * dt;
+      rk.x += rk.vx * dt;
+      rk.y += rk.vy * dt;
+      fctx.globalAlpha = 0.9;
+      fctx.strokeStyle = "#ffe8a3";
+      fctx.lineWidth = 2;
+      fctx.beginPath(); fctx.moveTo(rk.px, rk.py + 10); fctx.lineTo(rk.x, rk.y); fctx.stroke();
+      if (Math.random() < 0.5) {
+        addPart({ x: rk.x, y: rk.y, px: rk.x, py: rk.y, vx: (Math.random() - 0.5) * 0.6, vy: Math.random() * 0.8, life: 0.4,
+          decay: 0.03, g: 0.02, drag: 0.96, size: 1, color: "#ffd58a", crackle: false });
+      }
+      if (rk.vy >= -0.6 || rk.y <= rk.ty) {
+        burst(rk.x, rk.y, rk.pair[0], rk.pair[1], 60 + ((Math.random() * 24) | 0));
+        haptic("tick");
+        rockets.splice(k, 1);
+      }
+    }
+
+    for (var j = parts.length - 1; j >= 0; j--) {
+      var p = parts[j];
+      p.px = p.x; p.py = p.y;
+      var dr = Math.pow(p.drag, dt);
+      p.vx *= dr;
+      p.vy = p.vy * dr + p.g * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.life -= p.decay * dt;
+      if (p.life <= 0) {
+        if (p.crackle && !reduceMotion) {
+          for (var q = 0; q < 3; q++) {
+            addPart({ x: p.x, y: p.y, px: p.x, py: p.y, vx: (Math.random() - 0.5) * 1.8, vy: (Math.random() - 0.5) * 1.8,
+              life: 0.5, decay: 0.06, g: 0.02, drag: 0.9, size: 1, color: "#fff6d5", crackle: false });
+          }
+        }
+        parts.splice(j, 1);
+        continue;
+      }
+      var flick = p.crackle ? (0.45 + Math.random() * 0.55) : 1;
+      fctx.globalAlpha = Math.max(0, Math.min(1, p.life * 1.3 * flick));
+      fctx.strokeStyle = p.color;
+      fctx.lineWidth = p.size;
+      fctx.beginPath(); fctx.moveTo(p.px, p.py); fctx.lineTo(p.x + 0.01, p.y); fctx.stroke();
+    }
+    fctx.globalAlpha = 1;
+    fctx.globalCompositeOperation = "source-over";
+    if (parts.length || rockets.length || flashes.length) raf(tick);
+    else { running = false; fctx.clearRect(0, 0, vw, vh); }
+  }
+})();
+</script>
+</body>
+</html>

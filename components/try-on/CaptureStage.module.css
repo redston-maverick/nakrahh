@@ -1,0 +1,59 @@
+.screen {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px;
+}
+
+/* Centred in whatever is left over, rather than pinned under a big header. */
+.middle {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+  padding-bottom: calc(var(--dock-h) + 56px);
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: 30px;
+  line-height: 1.15;
+}
+
+.hint {
+  color: var(--ink-2);
+  font-size: 15px;
+  max-width: 260px;
+}
+
+.error {
+  max-width: 280px;
+}
+
+.actions {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.primary {
+  width: 100%;
+}
+
+.secondary {
+  width: 100%;
+  min-height: 48px;
+}
+
+.privacy {
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-3);
+  padding-bottom: 2px;
+}

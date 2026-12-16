@@ -1,0 +1,59 @@
+.screen {
+  position: relative;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.summary {
+  text-align: center;
+  padding: 2px 0 2px;
+}
+
+.headline {
+  font-size: 21px;
+  letter-spacing: -0.01em;
+}
+
+.accent {
+  font-size: 14px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+
+.save {
+  width: 100%;
+}
+
+.more {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.edit,
+.show {
+  min-height: 46px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+.note {
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.showcase {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  padding: 0 12px 16px;
+}
+
+@media (max-height: 700px) {
+  .headline {
+    font-size: 19px;
+  }
+}

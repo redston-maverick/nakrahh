@@ -1,0 +1,6 @@
+.root {
+  /* There is no bottom navigation here, so the shared Dock sits on the floor. */
+  --nav-h: 0px;
+  min-height: 100dvh;
+  background: var(--bg);
+}
